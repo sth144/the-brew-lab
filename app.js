@@ -28,12 +28,6 @@ app.set('port', (process.env.PORT || 5000));
 app.use(express.static(__dirname + '/public'));
 
 
-// import MySQL pool 
-
-var mysql = require('./dbConfig.js');
-var pool = mysql.pool;
-
-
 // views is directory for all template files
 
 app.engine('handlebars', handlebars.engine);
@@ -44,25 +38,6 @@ app.set('view engine', 'handlebars');
 
 app.get('/', function(request, response) {
     response.render('home');
-});
-
-app.get('/table', function(req, res, next) {
-    
-    console.log('request received');
-    var context = {};
-    pool.query("DROP TABLE IF EXISTS recipes", function(err) {
-        console.log('in1');
-        var createString = "CREATE TABLE recipes(" + 
-            "id INT PRIMARY KEY AUTO_INCREMENT," + 
-            "name VARCHAR(255) NOT NULL," + 
-            "url VARCHAR(255) NOT NULL)";
-        pool.query(createString, function(err) {
-            context.results = "Table reset";
-            console.log("Table reset");
-            res.send(context.results);
-        });
-    }); 
-
 });
 
 // render the home page when redirected to homepage
